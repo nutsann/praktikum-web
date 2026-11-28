@@ -11,6 +11,13 @@
 
     <h1>Daftar Buku</h1>
 
+    <p>Masuk sebagai {{ auth()->user()->name }}</p>
+
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit">Keluar</button>
+    </form>
+
     <p>
         <a href="{{ route('buku.create') }}">Tambah Buku</a>
     </p>
@@ -38,13 +45,9 @@
                         Ubah
                     </a>
 
-                    <form
-                        action="{{ route('buku.destroy', $buku) }}"
-                        method="POST"
-                    >
+                    <form action="{{ route('buku.destroy', $buku) }}" method="POST">
                         @csrf
                         @method('DELETE')
-
                         <button type="submit">Hapus</button>
                     </form>
                 </td>
